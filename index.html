@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para você, meu amor 🌷</title>
+<title>Uma surpresa para você ❤️</title>
 
 <style>
 * {
@@ -14,40 +14,130 @@
 }
 
 body {
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
     background: radial-gradient(ellipse at bottom, #30203c, #100d20 75%);
     font-family: Georgia, serif;
+    color: white;
+}
+
+/* CARTA INICIAL */
+
+.letter-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle, #49304b, #100d20);
+    transition: opacity 1.2s ease, visibility 1.2s;
+}
+
+.letter-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.letter {
+    width: min(100%, 390px);
+    padding: 35px 25px;
+    text-align: center;
+    color: #68465b;
+    background: linear-gradient(145deg, #fff8f1, #f6dfeb);
+    border-radius: 8px 8px 18px 18px;
+    box-shadow: 0 0 45px #ffb5dc55;
+    animation: letterEnter 1.5s ease both;
+    position: relative;
+}
+
+.letter::before {
+    content: "♡";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    color: #d58eaf;
+    font-size: 20px;
+}
+
+.letter h1 {
+    font-size: 27px;
+    color: #a34f78;
+    margin: 15px 0 22px;
+    font-weight: normal;
+}
+
+.letter p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 14px;
+}
+
+.signature {
+    margin-top: 22px;
+    color: #a34f78;
+    font-style: italic;
+    font-size: 19px;
+}
+
+.open-button {
+    margin-top: 28px;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    background: linear-gradient(135deg, #d88caf, #a64f7b);
     color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #a64f7b55;
+    transition: .3s;
+}
+
+.open-button:hover {
+    transform: scale(1.06);
+}
+
+/* JARDIM */
+
+.garden-screen {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease;
+    background: radial-gradient(ellipse at bottom, #30203c, #100d20 75%);
+}
+
+.garden-screen.show {
+    opacity: 1;
+    visibility: visible;
 }
 
 .background-message {
     position: absolute;
-    width: 100%;
-    text-align: center;
     top: 12%;
+    width: 100%;
     padding: 15px;
-    font-size: clamp(27px, 5vw, 48px);
+    text-align: center;
     color: #f7c9dc;
-    opacity: 0;
-    animation: appear 3s ease 2s forwards;
+    font-size: clamp(24px, 5vw, 43px);
     text-shadow: 0 0 20px #ff8fbe;
-    z-index: 1;
+    animation: appear 3s ease both;
+    z-index: 2;
 }
 
 .subtitle {
     position: absolute;
-    top: 23%;
+    top: 24%;
     width: 100%;
     text-align: center;
     color: #e9c7dc;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: 2px;
-    opacity: 0;
-    animation: appear 3s ease 4s forwards;
+    animation: appear 3s ease 1s both;
     z-index: 2;
 }
 
@@ -89,8 +179,7 @@ body {
     background: linear-gradient(to right, #285b38, #79a75d, #285b38);
     border-radius: 50%;
     transform: translateX(-50%);
-    transform-origin: bottom;
-    animation: grow 2.5s ease-out forwards;
+    animation: grow 2.5s ease-out both;
 }
 
 .leaf {
@@ -102,7 +191,6 @@ body {
     bottom: 28%;
     left: 50%;
     transform: rotate(-30deg);
-    box-shadow: 0 0 12px #6d9d6944;
 }
 
 .leaf.right {
@@ -118,7 +206,7 @@ body {
     width: 130px;
     height: 130px;
     transform: translateX(-50%);
-    animation: bloom 3s ease-out 1.5s both;
+    animation: bloom 3s ease-out 1s both;
 }
 
 .petal {
@@ -128,7 +216,12 @@ body {
     left: 43px;
     top: 5px;
     border-radius: 80% 80% 35% 35%;
-    background: radial-gradient(ellipse at 50% 75%, #f5b9d2, #fff4f8 65%, #e9a4c4);
+    background: radial-gradient(
+        ellipse at 50% 75%,
+        #f5b9d2,
+        #fff4f8 65%,
+        #e9a4c4
+    );
     transform-origin: 50% 90%;
     box-shadow: inset 0 0 8px #d985ae66, 0 0 8px #fff5;
 }
@@ -166,6 +259,8 @@ body {
 .stamen:nth-child(9) { transform: rotate(30deg); }
 .stamen:nth-child(10) { transform: rotate(0deg); }
 
+/* PARTICULAS */
+
 .sparkle {
     position: absolute;
     width: 4px;
@@ -173,8 +268,37 @@ body {
     background: #fff3d7;
     border-radius: 50%;
     box-shadow: 0 0 12px 3px #ffbde0;
-    animation: float 5s linear infinite;
+    animation: float 5s linear forwards;
     pointer-events: none;
+}
+
+/* BOTÃO DA CARTA */
+
+.reopen {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid #e9b6d2;
+    border-radius: 30px;
+    padding: 11px 20px;
+    color: #f7d7e8;
+    background: #ffffff12;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+@keyframes letterEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 @keyframes grow {
@@ -183,8 +307,12 @@ body {
 }
 
 @keyframes bloom {
-    from { transform: translateX(-50%) scale(0.05) rotate(-35deg); }
-    to { transform: translateX(-50%) scale(1) rotate(0deg); }
+    from {
+        transform: translateX(-50%) scale(.05) rotate(-35deg);
+    }
+    to {
+        transform: translateX(-50%) scale(1) rotate(0deg);
+    }
 }
 
 @keyframes sway {
@@ -193,27 +321,26 @@ body {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes float {
-    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
     20% { opacity: 1; }
-    100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
-}
-
-.footer {
-    position: absolute;
-    bottom: 5%;
-    color: #eac4db;
-    font-size: 13px;
-    letter-spacing: 2px;
-    opacity: 0;
-    animation: appear 3s ease 6s forwards;
-    z-index: 3;
-    text-align: center;
-    width: 100%;
+    100% {
+        transform: translateY(-20vh) scale(1.5);
+        opacity: 0;
+    }
 }
 
 @media(max-width: 500px) {
@@ -221,11 +348,21 @@ body {
         transform: scale(.75);
         margin: -25px;
     }
+
     .flower:nth-child(2) {
         transform: scale(.9);
     }
+
     .garden {
         gap: 0;
+    }
+
+    .background-message {
+        top: 10%;
+    }
+
+    .subtitle {
+        top: 22%;
     }
 }
 </style>
@@ -233,86 +370,155 @@ body {
 
 <body>
 
-<div class="background-message">
-    Me desculpa, amor... por favor ❤️
-</div>
+<!-- CARTA -->
 
-<div class="subtitle">
-    Fiz esse pequeno jardim pensando em você.
-</div>
+<section class="letter-screen" id="letterScreen">
 
-<div class="garden">
+    <div class="letter">
 
-    <div class="flower">
-        <div class="stem">
-            <div class="leaf"></div>
-            <div class="leaf right"></div>
+        <h1>Para você, meu amor ❤️</h1>
+
+        <p>
+            Eu queria encontrar as palavras certas
+            para expressar tudo o que estou sentindo.
+        </p>
+
+        <p>
+            Sei que posso errar, mas quero que saiba
+            que você é muito especial para mim.
+        </p>
+
+        <p>
+            Me desculpa se te magoei.
+            Nunca foi minha intenção.
+            Quero cuidar do nosso amor e fazer
+            tudo dar certo entre nós.
+        </p>
+
+        <p>
+            Você merece carinho, respeito
+            e todo o amor do mundo.
+        </p>
+
+        <div class="signature">
+            Eu te amo! ❤️
         </div>
-        <div class="bloom">
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="center"></div>
-            <div class="stamen"></div>
-            <div class="stamen"></div>
-            <div class="stamen"></div>
-        </div>
+
+        <button class="open-button" onclick="openGarden()">
+            Abrir meu jardim 🌷
+        </button>
+
     </div>
 
-    <div class="flower">
-        <div class="stem">
-            <div class="leaf"></div>
-            <div class="leaf right"></div>
-        </div>
-        <div class="bloom">
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="center"></div>
-            <div class="stamen"></div>
-            <div class="stamen"></div>
-            <div class="stamen"></div>
-        </div>
+</section>
+
+<!-- JARDIM -->
+
+<section class="garden-screen" id="gardenScreen">
+
+    <div class="background-message">
+        Me desculpa, amor, por favor...<br>
+        Eu te amo! ❤️
     </div>
 
-    <div class="flower">
-        <div class="stem">
-            <div class="leaf"></div>
-            <div class="leaf right"></div>
-        </div>
-        <div class="bloom">
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="petal"></div>
-            <div class="center"></div>
-            <div class="stamen"></div>
-            <div class="stamen"></div>
-            <div class="stamen"></div>
-        </div>
+    <div class="subtitle">
+        Cada flor representa um pouquinho do meu amor por você.
     </div>
 
-</div>
+    <div class="garden">
 
-<div class="footer">
-</div>
+        <div class="flower">
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="bloom">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+                <div class="stamen"></div>
+                <div class="stamen"></div>
+                <div class="stamen"></div>
+            </div>
+        </div>
+
+        <div class="flower">
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="bloom">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+                <div class="stamen"></div>
+                <div class="stamen"></div>
+                <div class="stamen"></div>
+            </div>
+        </div>
+
+        <div class="flower">
+            <div class="stem">
+                <div class="leaf"></div>
+                <div class="leaf right"></div>
+            </div>
+            <div class="bloom">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="center"></div>
+                <div class="stamen"></div>
+                <div class="stamen"></div>
+                <div class="stamen"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="reopen" onclick="showLetter()">
+        ❤️ Ler minha cartinha novamente
+    </button>
+
+</section>
 
 <script>
-function createSparkle() {
-    const sparkle = document.createElement("div");
-    sparkle.className = "sparkle";
 
+const letterScreen = document.getElementById("letterScreen");
+const gardenScreen = document.getElementById("gardenScreen");
+
+function openGarden() {
+    letterScreen.classList.add("hide");
+
+    setTimeout(() => {
+        gardenScreen.classList.add("show");
+    }, 500);
+}
+
+function showLetter() {
+    gardenScreen.classList.remove("show");
+    letterScreen.classList.remove("hide");
+}
+
+function createSparkle() {
+    if (!gardenScreen.classList.contains("show")) return;
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "sparkle";
     sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.animationDuration = (3 + Math.random() * 5) + "s";
-    sparkle.style.animationDelay = Math.random() * 2 + "s";
+    sparkle.style.animationDuration =
+        (3 + Math.random() * 5) + "s";
 
     document.body.appendChild(sparkle);
 
@@ -320,6 +526,7 @@ function createSparkle() {
 }
 
 setInterval(createSparkle, 350);
+
 </script>
 
 </body>

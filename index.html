@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para você, meu amor 🌷</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #30203c, #100d20 75%);
+    font-family: Georgia, serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.background-message {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 12%;
+    padding: 15px;
+    font-size: clamp(27px, 5vw, 48px);
+    color: #f7c9dc;
+    opacity: 0;
+    animation: appear 3s ease 2s forwards;
+    text-shadow: 0 0 20px #ff8fbe;
+    z-index: 1;
+}
+
+.subtitle {
+    position: absolute;
+    top: 23%;
+    width: 100%;
+    text-align: center;
+    color: #e9c7dc;
+    font-size: 15px;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: appear 3s ease 4s forwards;
+    z-index: 2;
+}
+
+.garden {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 65%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.flower {
+    position: relative;
+    width: 160px;
+    height: 340px;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite alternate;
+}
+
+.flower:nth-child(2) {
+    height: 410px;
+    transform: scale(1.1);
+    animation-delay: -2s;
+}
+
+.flower:nth-child(3) {
+    animation-delay: -1s;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 7px;
+    height: 65%;
+    background: linear-gradient(to right, #285b38, #79a75d, #285b38);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    transform-origin: bottom;
+    animation: grow 2.5s ease-out forwards;
+}
+
+.leaf {
+    position: absolute;
+    width: 75px;
+    height: 32px;
+    background: linear-gradient(135deg, #8fc77a, #285c3d);
+    border-radius: 100% 0 100% 0;
+    bottom: 28%;
+    left: 50%;
+    transform: rotate(-30deg);
+    box-shadow: 0 0 12px #6d9d6944;
+}
+
+.leaf.right {
+    bottom: 45%;
+    transform: rotate(35deg) scaleX(-1);
+    left: 5%;
+}
+
+.bloom {
+    position: absolute;
+    top: 3%;
+    left: 50%;
+    width: 130px;
+    height: 130px;
+    transform: translateX(-50%);
+    animation: bloom 3s ease-out 1.5s both;
+}
+
+.petal {
+    position: absolute;
+    width: 43px;
+    height: 76px;
+    left: 43px;
+    top: 5px;
+    border-radius: 80% 80% 35% 35%;
+    background: radial-gradient(ellipse at 50% 75%, #f5b9d2, #fff4f8 65%, #e9a4c4);
+    transform-origin: 50% 90%;
+    box-shadow: inset 0 0 8px #d985ae66, 0 0 8px #fff5;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(60deg); }
+.petal:nth-child(3) { transform: rotate(120deg); }
+.petal:nth-child(4) { transform: rotate(180deg); }
+.petal:nth-child(5) { transform: rotate(240deg); }
+.petal:nth-child(6) { transform: rotate(300deg); }
+
+.center {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: radial-gradient(circle, #ffe9a3, #dba64b);
+    border-radius: 50%;
+    top: 59px;
+    left: 54px;
+    box-shadow: 0 0 15px #ffe3a0;
+}
+
+.stamen {
+    position: absolute;
+    width: 4px;
+    height: 30px;
+    background: #f8d67a;
+    left: 63px;
+    top: 36px;
+    transform-origin: bottom;
+    border-radius: 50%;
+}
+
+.stamen:nth-child(8) { transform: rotate(-30deg); }
+.stamen:nth-child(9) { transform: rotate(30deg); }
+.stamen:nth-child(10) { transform: rotate(0deg); }
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #fff3d7;
+    border-radius: 50%;
+    box-shadow: 0 0 12px 3px #ffbde0;
+    animation: float 5s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes grow {
+    from { height: 0; }
+    to { height: 65%; }
+}
+
+@keyframes bloom {
+    from { transform: translateX(-50%) scale(0.05) rotate(-35deg); }
+    to { transform: translateX(-50%) scale(1) rotate(0deg); }
+}
+
+@keyframes sway {
+    from { rotate: -4deg; }
+    to { rotate: 4deg; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+}
+
+.footer {
+    position: absolute;
+    bottom: 5%;
+    color: #eac4db;
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: appear 3s ease 6s forwards;
+    z-index: 3;
+    text-align: center;
+    width: 100%;
+}
+
+@media(max-width: 500px) {
+    .flower {
+        transform: scale(.75);
+        margin: -25px;
+    }
+    .flower:nth-child(2) {
+        transform: scale(.9);
+    }
+    .garden {
+        gap: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-message">
+    Me desculpa, amor... por favor ❤️
+</div>
+
+<div class="subtitle">
+    Fiz esse pequeno jardim pensando em você.
+</div>
+
+<div class="garden">
+
+    <div class="flower">
+        <div class="stem">
+            <div class="leaf"></div>
+            <div class="leaf right"></div>
+        </div>
+        <div class="bloom">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stamen"></div>
+            <div class="stamen"></div>
+            <div class="stamen"></div>
+        </div>
+    </div>
+
+    <div class="flower">
+        <div class="stem">
+            <div class="leaf"></div>
+            <div class="leaf right"></div>
+        </div>
+        <div class="bloom">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stamen"></div>
+            <div class="stamen"></div>
+            <div class="stamen"></div>
+        </div>
+    </div>
+
+    <div class="flower">
+        <div class="stem">
+            <div class="leaf"></div>
+            <div class="leaf right"></div>
+        </div>
+        <div class="bloom">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+            <div class="stamen"></div>
+            <div class="stamen"></div>
+            <div class="stamen"></div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+</div>
+
+<script>
+function createSparkle() {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.animationDuration = (3 + Math.random() * 5) + "s";
+    sparkle.style.animationDelay = Math.random() * 2 + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 9000);
+}
+
+setInterval(createSparkle, 350);
+</script>
+
+</body>
+</html>
